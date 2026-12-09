@@ -11,7 +11,7 @@ Open index.html or run `python -m http.server 8000`.
 3. The workflow at `.github/workflows/pages.yml` validates and deploys the site on pushes to `main`.
 4. Check the Pages section for the published URL.
 
-Expected URL: https://blue-sagan.github.io/melyqra-tech-blog/
+Live URL: https://blog.melyqratech.site/
 
 ## Files
 - `index.html`: responsive journal homepage, search and category filters.
