@@ -1,25 +1,41 @@
 # Melyqra Tech Journal
 
-Official editorial site for Melyqra Tech: practical guides on software, AI automation, hospitality technology, payments, CRM and digital growth.
+The official editorial journal of **Melyqra Tech**, covering practical software, AI automation, hospitality systems, payment integrations, CRM and digital growth.
 
-## Preview locally
-Open index.html or run `python -m http.server 8000`.
+## Live website
 
-## Publish on GitHub Pages
-1. Open **Settings → Pages**.
-2. Set **Build and deployment → Source** to **GitHub Actions**.
-3. The workflow at `.github/workflows/pages.yml` runs content and SEO checks on pushes and pull requests. The production site is hosted on Cloudflare Pages at https://blog.melyqratech.site/. The Pages project is configured with this repository and `main` as its production branch.
-4. Check the Pages section for the published URL.
+**https://blog.melyqratech.site/**
 
-Live URL: https://blog.melyqratech.site/
+Hosted on Cloudflare Pages in the MELYQRA Cloudflare account. The custom domain is active and its DNS CNAME points to the Pages project.
 
-## Files
-- `index.html`: responsive journal homepage, search and category filters.
-- `articles/`: six original, practical articles.
-- `assets/`: visual system and client-side filtering.
-- `sitemap.xml`, `robots.txt`, `feed.xml`: discovery and syndication.
-- `.github/workflows/pages.yml`: validation and Pages deployment.
+## Repository contents
 
-This standalone repository does not modify Melyqra's existing Cloudflare-hosted company website. Articles are educational and avoid guarantees or unsupported product claims.
+- `index.html` — responsive journal homepage, search and topic filters.
+- `articles/` — six original, practical articles.
+- `assets/` — shared visual system and client-side filtering.
+- `sitemap.xml`, `robots.txt`, `feed.xml` — search discovery and RSS syndication.
+- `.github/workflows/pages.yml` — automated content and SEO validation on pushes and pull requests.
+
+## Local preview
+
+Open `index.html` or run:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Production deployment
+
+The initial production release was uploaded to the Cloudflare Pages project `melyqra-tech-journal`. Its production branch is `main`, and the project source is associated with this repository.
+
+The GitHub Actions workflow validates the site but does not deploy it. Confirm every future change in Cloudflare Pages → `melyqra-tech-journal` → Deployments before treating it as live. Git-triggered Cloudflare builds have not yet been verified; if they do not appear after a push, reconnect the repository in Cloudflare Pages or run a new direct upload.
+
+## SEO and editorial standards
+
+Each article has a unique title, description, canonical URL, Open Graph metadata and Article structured data. The sitemap and RSS feed list the six published articles. Content is educational, practical and conservative: recommendations should be checked against each organisation's security, legal, budget and operational requirements. No guaranteed results or invented testimonials are used.
+
+## Maintainer
 
 Melyqra Tech · https://melyqratech.site/ · support@melyqratech.site
