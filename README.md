@@ -8,7 +8,7 @@ Open index.html or run `python -m http.server 8000`.
 ## Publish on GitHub Pages
 1. Open **Settings → Pages**.
 2. Set **Build and deployment → Source** to **GitHub Actions**.
-3. The workflow at `.github/workflows/pages.yml` validates and deploys the site on pushes to `main`.
+3. The workflow at `.github/workflows/pages.yml` runs content and SEO checks on pushes and pull requests. The production site is hosted on Cloudflare Pages at https://blog.melyqratech.site/. The Pages project is configured with this repository and `main` as its production branch.
 4. Check the Pages section for the published URL.
 
 Live URL: https://blog.melyqratech.site/
