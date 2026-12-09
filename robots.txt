@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blue-sagan.github.io/melyqra-tech-blog/sitemap.xml
