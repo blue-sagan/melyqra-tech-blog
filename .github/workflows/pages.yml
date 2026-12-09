@@ -1,17 +1,12 @@
-name: Publish Melyqra Tech Journal
+name: Validate Melyqra Tech Journal
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,20 +22,8 @@ jobs:
             test -s "$page"
             grep -q '<title>' "$page"
             grep -q 'rel="canonical"' "$page"
+            grep -q 'application/ld+json' "$page"
           done
+          test "$(find articles -maxdepth 1 -name '*.html' | wc -l)" -eq 6
           grep -q 'sitemap.xml' robots.txt
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          grep -q 'blog.melyqratech.site' sitemap.xml
